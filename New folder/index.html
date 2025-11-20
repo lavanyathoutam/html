@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+        input {
+            width: 300px;
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        img {
+            margin-top: 20px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>QR Code Generator</h2>
+
+    <form method="POST">
+        <input type="text" name="qrdata" placeholder="Enter text or URL" required>
+        <br>
+        <button type="submit">Generate QR</button>
+    </form>
+
+    {% if qr_image %}
+        <h3>Your QR Code:</h3>
+        <img src="/static/qrcodes/{{ qr_image }}">
+        <br>
+        <a href="/static/qrcodes/{{ qr_image }}" download>Download QR</a>
+    {% endif %}
+
+</body>
+</html>
